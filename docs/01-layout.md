@@ -19,3 +19,12 @@
 ## HOME PAGE LAYout
 - set the height and widht of the page
 - confirm it takes up the approopiate height & width
+
+
+## CATEOGRY 
+- create teh cateogries type
+- lib folder
+- types.ts
+- components 
+- CategorySelector.tsx file
+- npm i clsx
