@@ -28,3 +28,6 @@
 - components 
 - CategorySelector.tsx file
 - npm i clsx
+
+## HOMEPAGE LAYOUT
+- setup column layout

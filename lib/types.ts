@@ -6,4 +6,5 @@ export interface Note {
   category: NoteCategory;
   date: string;
   status: 'note' | 'in-progress' | 'summarized';
+  position: number;
 }
