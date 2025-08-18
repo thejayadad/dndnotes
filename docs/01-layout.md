@@ -16,3 +16,6 @@
 - make sure the width is right
 
 
+## HOME PAGE LAYout
+- set the height and widht of the page
+- confirm it takes up the approopiate height & width
