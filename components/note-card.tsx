@@ -1,10 +1,11 @@
-'use client'
-import { useState } from "react";
-import ConfirmModal from "./confirm-modal";
+'use client';
+
+import { useDraggable } from '@dnd-kit/core';
+import { useState } from 'react';
+import ConfirmModal from './confirm-modal';
 
 type Note = {
   id: string;
-  title: string;
   content: string;
 };
 
@@ -15,20 +16,22 @@ type NoteCardProps = {
 
 export default function NoteCard({ note, onDelete }: NoteCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { attributes, listeners, setNodeRef } = useDraggable({ id: note.id });
 
   const handleDelete = () => {
-    console.log("Deleting note:", note.id);
     onDelete(note.id);
     setIsModalOpen(false);
   };
 
   return (
-    <div className="relative bg-white rounded shadow p-4">
-      {/* Note Content */}
-      <h3 className="text-lg font-semibold">{note.title}</h3>
+    <div
+      ref={setNodeRef}
+      {...listeners}
+      {...attributes}
+      className="relative bg-white rounded shadow p-4 cursor-grab"
+    >
       <p className="text-sm text-gray-600">{note.content}</p>
 
-      {/* Pin/Delete Button */}
       <button
         onClick={() => setIsModalOpen(true)}
         className="absolute top-2 right-2 text-gray-500 hover:text-red-600"
@@ -36,7 +39,6 @@ export default function NoteCard({ note, onDelete }: NoteCardProps) {
         🧷
       </button>
 
-      {/* Confirmation Modal */}
       <ConfirmModal
         isOpen={isModalOpen}
         onCancel={() => setIsModalOpen(false)}

@@ -15,7 +15,6 @@ type StatusType = 'note' | 'in-progress' | 'summarized';
 const initialNotes: Note[] = [
   {
     id: '1',
-    title: 'Test',
     content: 'Buy oranges',
     category: 'food',
     date: '2025-08-01',
@@ -24,7 +23,6 @@ const initialNotes: Note[] = [
   },
   {
     id: '2',
-     title: 'Test',
     content: 'Project draft',
     category: 'projects',
     date: '2025-08-02',
@@ -33,7 +31,6 @@ const initialNotes: Note[] = [
   },
   {
     id: '3',
-    title: 'Test',
     content: 'Voice memo summary',
     category: 'learning',
     date: '2025-08-03',
@@ -47,7 +44,6 @@ export default function Home() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newNote, setNewNote] = useState({
-    title: '',
     content: '',
     category: 'note',
     status: 'note',
@@ -96,7 +92,6 @@ export default function Home() {
 
     const createdNote: Note = {
       id,
-      title: newNote.title,
       content: newNote.content,
       category: newNote.category as NoteCategory,
       date,
@@ -106,7 +101,7 @@ export default function Home() {
 
     setNotes(prev => [...prev, createdNote]);
     setIsModalOpen(false);
-    setNewNote({ title: '', content: '', category: 'note', status: 'note' });
+    setNewNote({ content: '', category: 'note', status: 'note' });
   };
 
   const filteredNotes = (status: StatusType) =>
@@ -134,16 +129,10 @@ const handleDelete = (id: string) => {
         />
 
         <div className="flex justify-between items-center">
-          <h1 className="text-xl font-bold">Your Notes</h1>
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className="bg-black text-white px-4 py-2 rounded hover:bg-neutral-800 transition"
-          >
-            + Create Note
-          </button>
+
         </div>
 
-        <div className="text-sm text-gray-600">
+        <div className="text-sm text-center text-gray-600">
           Currently showing:{' '}
           <span className="font-medium">{selectedCategory}</span>
         </div>
