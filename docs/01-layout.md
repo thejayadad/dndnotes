@@ -1,0 +1,18 @@
+
+## LAYOUT 
+- npm i react-feather - install icons
+- npm i @dnd-kit/core - install drag and drop
+- sepeart layout file
+- website grouping
+- add to file
+- components folder
+- header file
+- add to layout and set the height and width
+
+
+## HEAER
+- setup the header
+- add padding and width
+- make sure the width is right
+
+
