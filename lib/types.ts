@@ -2,6 +2,7 @@ export type NoteCategory = 'all' | 'notes' | 'learning' | 'food' | 'projects' | 
 
 export interface Note {
   id: string;
+  title: string;
   content: string;
   category: NoteCategory;
   date: string;
